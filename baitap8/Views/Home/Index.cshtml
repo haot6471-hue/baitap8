@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="text-center">
+    <h1 class="display-4"> Chào mừng đến với Hệ thống Quản lý Sách</h1>
+    <p>Quản lý sách và thể loại một cách dễ dàng và hiệu quả.</p>
+    
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">📖 Danh sách sách</h5>
+                    <p class="card-text">Quản lý tất cả sách trong thư viện.</p>
+                    <a asp-controller="Books" asp-action="Index" class="btn btn-primary">Xem danh sách</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">📑 Thể loại</h5>
+                    <p class="card-text">Quản lý các thể loại sách.</p>
+                    <a asp-controller="Categories" asp-action="Index" class="btn btn-success">Xem thể loại</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">➕ Thêm sách mới</h5>
+                    <p class="card-text">Thêm sách mới vào hệ thống.</p>
+                    <a asp-controller="Books" asp-action="Create" class="btn btn-warning">Thêm ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

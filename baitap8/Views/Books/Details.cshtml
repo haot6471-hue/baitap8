@@ -1,0 +1,46 @@
+﻿@using BookAPI.Models
+@model Book
+
+@{
+    ViewData["Title"] = "Chi tiết sách";
+}
+
+<div class="container mt-4">
+    <h2>📖 Chi tiết sách</h2>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath" alt="@Model.Title" class="img-fluid" />
+            }
+            else
+            {
+                <div style="width:100%; height:300px; background:#ddd; display:flex; align-items:center; justify-content:center;">No Image</div>
+            }
+        </div>
+        <div class="col-md-8">
+            <dl class="row">
+                <dt class="col-sm-3">Tên sách</dt>
+                <dd class="col-sm-9">@Model.Title</dd>
+                
+                <dt class="col-sm-3">Tác giả</dt>
+                <dd class="col-sm-9">@Model.Author</dd>
+                
+                <dt class="col-sm-3">Thể loại</dt>
+                <dd class="col-sm-9">@Model.Category?.CategoryName</dd>
+                
+                <dt class="col-sm-3">Giá</dt>
+                <dd class="col-sm-9">@(Model.Price?.ToString("N0") ?? "0") ₫</dd>
+                
+                <dt class="col-sm-3">Mô tả</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+            </dl>
+            
+            <div>
+                <a asp-action="Edit" asp-route-id="@Model.BookID" class="btn btn-warning">✏️ Sửa</a>
+                <a asp-action="Index" class="btn btn-secondary">↩️ Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+﻿@using BookAPI.Models
+@model IEnumerable<Book>
+
+@{
+    ViewData["Title"] = "Danh sách sách";
+}
+
+<div class="container mt-4">
+    <h2>📚 Danh sách sách</h2>
+    <p>
+        <a asp-action="Create" class="btn btn-primary">➕ Thêm sách mới</a>
+    </p>
+    
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Hình ảnh</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>Thể loại</th>
+                <th>Giá</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                        {
+                            <img src="@item.ImagePath" alt="@item.Title" width="80" height="100" style="object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div style="width:80px; height:100px; background:#ddd; display:flex; align-items:center; justify-content:center;">No Image</div>
+                        }
+                    </td>
+                    <td>@item.Title</td>
+                    <td>@item.Author</td>
+                    <td>@(item.Category?.CategoryName ?? "N/A")</td>
+                    <td>@(item.Price?.ToString("N0") ?? "0") ₫</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.BookID" class="btn btn-sm btn-warning">Sửa</a>
+                        <a asp-action="Details" asp-route-id="@item.BookID" class="btn btn-sm btn-info">Chi tiết</a>
+                        <a asp-action="Delete" asp-route-id="@item.BookID" class="btn btn-sm btn-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

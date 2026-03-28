@@ -1,0 +1,38 @@
+﻿@using BookAPI.Models
+@model Book
+
+@{
+    ViewData["Title"] = "Xóa sách";
+}
+
+<div class="container mt-4">
+    <h2>🗑️ Xóa sách</h2>
+    <h3 class="text-danger">Bạn có chắc chắn muốn xóa sách này?</h3>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath" alt="@Model.Title" class="img-fluid" />
+            }
+        </div>
+        <div class="col-md-8">
+            <dl class="row">
+                <dt class="col-sm-3">Tên sách</dt>
+                <dd class="col-sm-9">@Model.Title</dd>
+                
+                <dt class="col-sm-3">Tác giả</dt>
+                <dd class="col-sm-9">@Model.Author</dd>
+                
+                <dt class="col-sm-3">Giá</dt>
+                <dd class="col-sm-9">@(Model.Price?.ToString("N0") ?? "0") ₫</dd>
+            </dl>
+            
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="BookID" />
+                <button type="submit" class="btn btn-danger">🗑️ Xóa</button>
+                <a asp-action="Index" class="btn btn-secondary">↩️ Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>
